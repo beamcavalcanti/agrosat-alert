@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AgroSat Alert
 
-## Getting Started
+Plataforma de alertas climáticos para agricultura familiar brasileira, baseada em dados satelitais gratuitos do programa **Copernicus** (ESA). Antecipa riscos de seca, enchente e praga com 7–14 dias de antecedência.
 
-First, run the development server:
+**Projeto acadêmico** — Global Solution FIAP 2026 · Turma 1TDSOS  
+**Autores:** Beatriz Cavalcanti · Andre Koji Horai
+
+🔗 **Deploy:** https://beamcavalcanti.github.io/agrosat-alert
+
+---
+
+## Telas
+
+| Rota | Descrição |
+|------|-----------|
+| `/` | Landing page com hero, stats e CTAs |
+| `/dashboard` | Painel com 8 regiões, filtros e gráfico de risco |
+| `/dashboard/regiao/[id]` | Detalhe: métricas, previsão 14d, mapa NDWI, recomendação IA |
+| `/sms` | Mockup iPhone com canal de alertas SMS |
+
+## Stack
+
+- **Next.js 14** (App Router, Static Export)
+- **TypeScript**
+- **Tailwind CSS**
+- Fontes: DM Sans + DM Mono (Google Fonts)
+
+---
+
+## Rodar localmente
 
 ```bash
+# Instalar dependências
+npm install
+
+# Iniciar servidor de desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000` no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Gerar build de produção
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Os arquivos estáticos são gerados na pasta `/out`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy no GitHub Pages
 
-## Deploy on Vercel
+### Passo a passo para atualizar o repositório existente
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+O repositório `https://github.com/beamcavalcanti/agrosat-alert` já existe. Os passos abaixo substituem os arquivos atuais pelo novo build.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**1. Clone o repositório (se ainda não tiver local):**
+
+```bash
+git clone https://github.com/beamcavalcanti/agrosat-alert.git
+cd agrosat-alert
+```
+
+**2. Garanta que está na branch `gh-pages` (crie se não existir):**
+
+```bash
+git checkout gh-pages
+# Se a branch não existir ainda:
+git checkout --orphan gh-pages
+git rm -rf .
+```
+
+**3. Copie o conteúdo da pasta `/out` para a raiz do repositório clonado:**
+
+No Windows (PowerShell), a partir do diretório do projeto Next.js:
+
+```powershell
+Copy-Item -Path "C:\Users\bmcav\Downloads\Agrosat\agrosat-alert\out\*" `
+          -Destination "C:\caminho\para\repositório-clonado\" `
+          -Recurse -Force
+```
+
+**4. Commit e push:**
+
+```bash
+git add .
+git commit -m "Deploy: AgroSat Alert - Global Solution FIAP 2026"
+git push origin gh-pages
+```
+
+**5. Configure o GitHub Pages (primeira vez):**
+- Vá em `Settings → Pages` no repositório
+- Em **Source**, selecione a branch `gh-pages` e pasta `/ (root)`
+- Salve — o site estará disponível em alguns minutos em:
+  `https://beamcavalcanti.github.io/agrosat-alert`
+
+---
+
+## Regiões monitoradas
+
+Ribeirão Preto (SP) · Bauru (SP) · Campinas (SP) · Ponta Grossa (PR) · Pelotas (RS) · Montes Claros (MG) · Londrina (PR) · Petrolina (PE)
