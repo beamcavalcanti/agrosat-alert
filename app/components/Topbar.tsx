@@ -29,6 +29,7 @@ export default function Topbar() {
 
   return (
     <header
+      className="app-topbar"
       style={{
         height: 56,
         background: "var(--dark)",
@@ -47,6 +48,7 @@ export default function Topbar() {
     >
       {/* Logo */}
       <Link
+        className="app-brand"
         href="/"
         style={{
           fontWeight: 700,
@@ -77,10 +79,11 @@ export default function Topbar() {
           A
         </span>
         AgroSat<span style={{ color: "var(--cyan)" }}>Alert</span>
+        <span className="demo-label">DEMO</span>
       </Link>
 
       {/* Nav */}
-      <nav style={{ display: "flex", gap: 4, flex: 1 }}>
+      <nav className="app-primary-nav" aria-label="Navegação principal" style={{ display: "flex", gap: 4, flex: 1 }}>
         {navItems.map((item) => {
           const active = isActive(item, pathname);
           return (
@@ -119,6 +122,8 @@ export default function Topbar() {
 
       {/* Avatar */}
       <div
+        className="app-avatar"
+        aria-label="Perfil de demonstração"
         style={{
           width: 32,
           height: 32,
@@ -130,7 +135,6 @@ export default function Topbar() {
           fontWeight: 700,
           fontSize: 13,
           color: "var(--dark)",
-          cursor: "pointer",
           flexShrink: 0,
         }}
       >
@@ -139,3 +143,4 @@ export default function Topbar() {
     </header>
   );
 }
+

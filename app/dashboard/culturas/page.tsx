@@ -92,7 +92,7 @@ export default function Culturas() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -119,7 +119,7 @@ export default function Culturas() {
               fontFamily: "DM Mono, monospace",
             }}
           >
-            8 culturas · Safra 2025/2026 · Fonte Sentinel-2
+            8 culturas · Safra 2025/2026 · cenários demonstrativos
           </p>
         </div>
 
@@ -298,3 +298,4 @@ export default function Culturas() {
     </div>
   );
 }
+

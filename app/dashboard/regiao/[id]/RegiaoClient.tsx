@@ -47,7 +47,7 @@ const regiaoData: Record<
     deficitTrend: "↑↑",
     alertBanner: "ALERTA CRÍTICO ATIVO · Ribeirão Preto, SP",
     alertSub:
-      "Déficit hídrico severo detectado via NDWI Sentinel-2. Risco imediato para cana-de-açúcar.",
+      "Cenário de déficit hídrico indicado por NDMI. Risco demonstrativo para cana-de-açúcar.",
     acoes: [
       "Suspender plantio imediatamente",
       "Acionar irrigação de emergência",
@@ -316,7 +316,7 @@ export default function RegiaoClient({ id }: { id: string }) {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -354,6 +354,30 @@ export default function RegiaoClient({ id }: { id: string }) {
           </span>
         </div>
 
+        <div style={{ marginBottom: 24 }}>
+          <h1
+            style={{
+              fontSize: 28,
+              fontWeight: 700,
+              color: "var(--text)",
+              letterSpacing: "-0.02em",
+              margin: "0 0 6px",
+            }}
+          >
+            {d.nome}, {d.uf}
+          </h1>
+          <p
+            style={{
+              margin: 0,
+              color: "var(--muted)",
+              fontFamily: "DM Mono, monospace",
+              fontSize: 13,
+            }}
+          >
+            {d.cultura} · {d.area} · safra {d.safra} · dados simulados
+          </p>
+        </div>
+
         {/* Alert Banner */}
         <div
           style={{
@@ -385,7 +409,7 @@ export default function RegiaoClient({ id }: { id: string }) {
             </div>
             <div style={{ fontSize: 13, color: "var(--muted)" }}>{d.alertSub}</div>
           </div>
-          <button
+          <span
             style={{
               padding: "8px 18px",
               borderRadius: 8,
@@ -394,18 +418,15 @@ export default function RegiaoClient({ id }: { id: string }) {
               color: sevC,
               fontSize: 13,
               fontWeight: 600,
-              cursor: "pointer",
-              transition: "all 150ms",
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = `${sevC}25`; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = `${sevC}14`; }}
           >
-            Ver Protocolo
-          </button>
+            Protocolo demonstrativo
+          </span>
         </div>
 
         {/* Two-column layout */}
         <div
+          className="responsive-two-column"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 360px",
@@ -482,7 +503,7 @@ export default function RegiaoClient({ id }: { id: string }) {
             {/* AI Recommendation */}
             <div style={{ background: "var(--surf)", border: "1px solid var(--border)", borderLeft: "4px solid var(--cyan)", borderRadius: 14, padding: "22px 24px" }}>
               <div style={{ fontSize: 12, color: "var(--cyan)", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, fontFamily: "DM Mono, monospace", marginBottom: 16 }}>
-                ✦ Recomendação da IA
+                ✦ Recomendação demonstrativa
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {d.acoes.map((acao, i) => (
@@ -533,7 +554,7 @@ export default function RegiaoClient({ id }: { id: string }) {
             {/* Mini map */}
             <div style={{ background: "var(--surf)", border: "1px solid var(--border)", borderRadius: 14, padding: "16px", overflow: "hidden" }}>
               <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 10, fontFamily: "DM Mono, monospace", textTransform: "uppercase" as const, letterSpacing: "0.05em" }}>
-                Mapa NDWI · Sentinel-2
+                Simulação visual de NDMI · Sentinel-2
               </div>
               <div style={{ width: "100%", height: 220, borderRadius: 10, overflow: "hidden", position: "relative", background: "var(--dark)" }}>
                 {[
@@ -596,3 +617,4 @@ export default function RegiaoClient({ id }: { id: string }) {
     </div>
   );
 }
+

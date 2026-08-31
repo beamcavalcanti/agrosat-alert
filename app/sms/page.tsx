@@ -5,6 +5,7 @@ import Link from "next/link";
 export default function SmsPage() {
   return (
     <div
+      className="sms-page"
       style={{
         minHeight: "100vh",
         background: "var(--bg)",
@@ -18,7 +19,7 @@ export default function SmsPage() {
     >
       {/* iPhone mockup */}
       <div
-        className="fade-in"
+        className="fade-in sms-phone"
         style={{
           width: 375,
           height: 812,
@@ -421,7 +422,7 @@ export default function SmsPage() {
 
       {/* Info panel */}
       <div
-        className="fade-in"
+        className="fade-in sms-info"
         style={{
           maxWidth: 400,
           display: "flex",
@@ -475,9 +476,9 @@ export default function SmsPage() {
             Canal SMS do agricultor
           </h1>
           <p style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.7 }}>
-            Alertas simplificados enviados diretamente ao produtor via SMS —
-            sem necessidade de internet ou smartphone. Linguagem acessível,
-            ações práticas e imediatas.
+            Demonstração de alertas simplificados para envio direto ao produtor
+            via SMS. O canal foi pensado para funcionar sem internet ou
+            smartphone, com linguagem acessível e ações práticas.
           </p>
         </div>
 
@@ -498,14 +499,14 @@ export default function SmsPage() {
             },
             {
               icon: "🕕",
-              title: "Atualização diária",
-              desc: "Alertas enviados às 06h com base nos dados Sentinel-2 do dia anterior.",
+              title: "Fluxo de atualização",
+              desc: "No produto proposto, os alertas seriam consolidados diariamente a partir de dados processados.",
               color: "var(--amber)",
             },
             {
               icon: "⚠️",
-              title: "Escalação automática",
-              desc: "Situações críticas acionam órgãos de defesa civil e seguro rural automaticamente.",
+              title: "Integração planejada",
+              desc: "Uma evolução futura poderia encaminhar situações críticas a serviços e órgãos parceiros.",
               color: "var(--red)",
             },
           ].map((card) => (
@@ -555,3 +556,4 @@ export default function SmsPage() {
     </div>
   );
 }
+

@@ -10,7 +10,7 @@ const criticos = [
     id: "montes-claros",
     regiao: "Montes Claros, MG",
     titulo: "Seca extrema · déficit hídrico 78%",
-    sub: "Umidade crítica detectada via NDWI Sentinel-2. Risco imediato de perda total da safra de feijão.",
+    sub: "Cenário de baixa umidade indicado por NDMI. Risco demonstrativo para a safra de feijão.",
     recomendacao: "Acionar seguro rural urgente · Suspender todo plantio · Contatar EMATER-MG",
     timestamp: "Hoje · 06:15",
     severidade: "CRÍTICO" as Severity,
@@ -207,7 +207,7 @@ export default function Alertas() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -244,7 +244,7 @@ export default function Alertas() {
                 fontFamily: "DM Mono, monospace",
               }}
             >
-              Fonte: Copernicus Sentinel-2 · Atualizado hoje 08:42
+              Cenários demonstrativos · dados simulados a partir de índices Sentinel-2
             </p>
           </div>
           <div style={{ display: "flex", gap: 12 }}>
@@ -408,3 +408,4 @@ export default function Alertas() {
     </div>
   );
 }
+

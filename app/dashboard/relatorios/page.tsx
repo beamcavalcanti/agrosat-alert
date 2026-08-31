@@ -27,7 +27,7 @@ const relatorios = [
     icon: "📅",
     titulo: "Histórico Climático Regional",
     descricao:
-      "Comparativo histórico dos últimos 5 anos de alertas, eventos climáticos extremos e seu impacto na agricultura familiar das regiões cobertas pelo AgroSat Alert. Dados extraídos do arquivo Copernicus Sentinel-2.",
+      "Exemplo de comparativo histórico de alertas, eventos climáticos extremos e possíveis impactos na agricultura familiar. Cenários inspirados em aplicações do Sentinel-2.",
     periodo: "2021 – 2026",
     regioes: "8 regiões",
     paginas: "62 págs.",
@@ -42,7 +42,7 @@ export default function Relatorios() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -69,7 +69,7 @@ export default function Relatorios() {
               fontFamily: "DM Mono, monospace",
             }}
           >
-            Relatórios gerados automaticamente com dados Sentinel-2
+            Exemplos de relatórios planejados para a evolução do protótipo
           </p>
         </div>
 
@@ -213,3 +213,4 @@ export default function Relatorios() {
     </div>
   );
 }
+

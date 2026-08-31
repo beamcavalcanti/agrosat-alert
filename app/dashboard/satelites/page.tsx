@@ -4,11 +4,11 @@ import Sidebar from "../../components/Sidebar";
 
 const specs = [
   { label: "Resolução espacial",   value: "10–60 m",         desc: "Bandas RGB, NIR a 10m · SWIR a 20m · Atmosféricas a 60m" },
-  { label: "Cobertura global",     value: "a cada 5 dias",   desc: "Revisita completa do globo com dois satélites (2A + 2B)" },
+  { label: "Revisita nominal",    value: "a cada 5 dias",   desc: "No Equador, com a constelação Sentinel-2B e Sentinel-2C" },
   { label: "Bandas espectrais",    value: "13 bandas",       desc: "Do visível ao SWIR · 443nm a 2190nm" },
   { label: "Largura de varredura", value: "290 km",          desc: "Imagem de alta largura por órbita" },
   { label: "Altitude orbital",     value: "786 km",          desc: "Órbita heliossincrona" },
-  { label: "Lançamento",           value: "2A: 2015 · 2B: 2017", desc: "Programa Copernicus da ESA" },
+  { label: "Lançamentos",          value: "2015 · 2017 · 2024", desc: "Sentinel-2A, Sentinel-2B e Sentinel-2C" },
 ];
 
 const bandas = [
@@ -16,7 +16,7 @@ const bandas = [
   { banda: "B03", nome: "Verde",             lambda: "560nm", uso: "Vigor da vegetação" },
   { banda: "B04", nome: "Vermelho",          lambda: "665nm", uso: "Clorofila, NDVI" },
   { banda: "B08", nome: "Infravermelho",     lambda: "842nm", uso: "NDVI, biomassa" },
-  { banda: "B11", nome: "SWIR 1",            lambda: "1610nm",uso: "Umidade do solo, NDWI" },
+  { banda: "B11", nome: "SWIR 1",            lambda: "1610nm",uso: "Umidade da vegetação, NDMI" },
   { banda: "B12", nome: "SWIR 2",            lambda: "2190nm",uso: "Conteúdo de água nas plantas" },
 ];
 
@@ -27,7 +27,7 @@ export default function Satelites() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -61,6 +61,7 @@ export default function Satelites() {
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           {/* Hero card */}
           <div
+            className="satellite-hero-grid"
             style={{
               background: "var(--surf)",
               border: "1px solid var(--border)",
@@ -102,7 +103,7 @@ export default function Satelites() {
                     fontFamily: "DM Mono, monospace",
                   }}
                 >
-                  Online — última captura: hoje 08:42
+                  Fonte de referência do protótipo
                 </span>
               </div>
 
@@ -127,7 +128,7 @@ export default function Satelites() {
                 }}
               >
                 Missão do Programa Copernicus da Agência Espacial Europeia (ESA).
-                Composta por dois satélites idênticos em órbita polar, fornece
+                A constelação usa satélites em órbita polar e fornece
                 imagens multiespectrais de alta resolução usadas para monitoramento
                 agrícola, florestal e de recursos hídricos.
               </p>
@@ -176,6 +177,7 @@ export default function Satelites() {
 
             {/* Right — satellite visual */}
             <div
+              className="satellite-visual"
               style={{
                 background: "var(--dark)",
                 borderLeft: "1px solid var(--border)",
@@ -311,8 +313,9 @@ export default function Satelites() {
             </div>
           </div>
 
-          {/* NDVI / NDWI explanation */}
+          {/* NDVI / NDMI explanation */}
           <div
+            className="responsive-two-column"
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
@@ -334,16 +337,16 @@ export default function Satelites() {
                 ],
               },
               {
-                sigla: "NDWI",
-                titulo: "Índice de Água por Diferença Normalizada",
+                sigla: "NDMI",
+                titulo: "Índice de Umidade por Diferença Normalizada",
                 cor: "var(--cyan)",
-                formula: "(Green − NIR) / (Green + NIR)",
-                desc: "Detecta conteúdo de umidade na vegetação e no solo usando as bandas verde e infravermelho próximo. Valores negativos indicam déficit hídrico. Usado diretamente para gerar alertas de seca no AgroSat Alert.",
+                formula: "(NIR − SWIR) / (NIR + SWIR)",
+                desc: "Indica variações no conteúdo de água da vegetação combinando infravermelho próximo e SWIR. No protótipo, as faixas são ilustrativas; uma aplicação real exigiria calibração por cultura, região e período.",
                 range: [
-                  { label: "< -0.3", desc: "Déficit hídrico severo" },
-                  { label: "-0.3–0.0", desc: "Umidade baixa / atenção" },
-                  { label: "0.0–0.2", desc: "Umidade adequada" },
-                  { label: "> 0.2", desc: "Umidade elevada / excesso" },
+                  { label: "< -0.3", desc: "Muito baixa no cenário" },
+                  { label: "-0.3–0.0", desc: "Baixa no cenário" },
+                  { label: "0.0–0.3", desc: "Intermediária no cenário" },
+                  { label: "> 0.3", desc: "Mais alta no cenário" },
                 ],
               },
             ].map((idx) => (
@@ -436,3 +439,4 @@ export default function Satelites() {
     </div>
   );
 }
+

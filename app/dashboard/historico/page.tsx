@@ -46,7 +46,7 @@ export default function Historico() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -231,3 +231,4 @@ export default function Historico() {
     </div>
   );
 }
+

@@ -75,7 +75,7 @@ export default function Config() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -115,7 +115,9 @@ export default function Config() {
           >
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {regioesList.map((r) => (
-                <div
+                <button
+                  type="button"
+                  aria-pressed={regioes[r.id]}
                   key={r.id}
                   style={{
                     display: "flex",
@@ -127,6 +129,8 @@ export default function Config() {
                     border: "1px solid var(--border)",
                     transition: "background 150ms",
                     cursor: "pointer",
+                    width: "100%",
+                    textAlign: "left",
                   }}
                   onClick={() =>
                     setRegioes((prev) => ({ ...prev, [r.id]: !prev[r.id] }))
@@ -188,7 +192,7 @@ export default function Config() {
                       }}
                     />
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </SectionCard>
@@ -206,7 +210,9 @@ export default function Config() {
               }}
             >
               {canais.map((canal) => (
-                <div
+                <button
+                  type="button"
+                  aria-pressed={canaisAtivos[canal]}
                   key={canal}
                   onClick={() =>
                     setCanaisAtivos((prev) => ({
@@ -226,6 +232,7 @@ export default function Config() {
                     border: `1px solid ${canaisAtivos[canal] ? "var(--cyan)" : "var(--border)"}`,
                     cursor: "pointer",
                     transition: "all 150ms",
+                    textAlign: "left",
                   }}
                 >
                   <div
@@ -261,7 +268,7 @@ export default function Config() {
                   >
                     {canal}
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           </SectionCard>
@@ -354,6 +361,7 @@ export default function Config() {
                   </span>
                 </div>
                 <input
+                  aria-label="Limite de umidade crítica"
                   type="range"
                   min={10}
                   max={60}
@@ -421,6 +429,7 @@ export default function Config() {
                   </span>
                 </div>
                 <input
+                  aria-label="Limite de temperatura crítica"
                   type="range"
                   min={25}
                   max={45}
@@ -453,3 +462,4 @@ export default function Config() {
     </div>
   );
 }
+

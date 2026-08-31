@@ -16,3 +16,4 @@ export function generateStaticParams() {
 export default function RegiaoPage({ params }: { params: { id: string } }) {
   return <RegiaoClient id={params.id} />;
 }
+

@@ -24,6 +24,8 @@ export default function Sidebar() {
 
   return (
     <aside
+      className="app-sidebar"
+      aria-label="Navegação do painel"
       style={{
         width: 220,
         background: "var(--dark)",
@@ -45,6 +47,7 @@ export default function Sidebar() {
         const active = isActive(item, pathname);
         return (
           <Link
+            className="sidebar-link"
             key={item.label}
             href={item.href}
             style={{
@@ -77,7 +80,7 @@ export default function Sidebar() {
               }
             }}
           >
-            <span style={{ fontSize: 15, width: 18, textAlign: "center" }}>
+            <span className="sidebar-icon" aria-hidden="true" style={{ fontSize: 15, width: 18, textAlign: "center" }}>
               {item.icon}
             </span>
             {item.label}
@@ -87,3 +90,4 @@ export default function Sidebar() {
     </aside>
   );
 }
+

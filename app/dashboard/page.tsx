@@ -140,7 +140,7 @@ export default function Dashboard() {
 
       {/* Main content */}
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -150,6 +150,7 @@ export default function Dashboard() {
       >
         {/* Page header */}
         <div
+          className="dashboard-header"
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -176,10 +177,12 @@ export default function Dashboard() {
                 fontFamily: "DM Mono, monospace",
               }}
             >
-              Fonte: Copernicus Sentinel-2 · 12 regiões monitoradas
+              Protótipo demonstrativo · 8 regiões · dados simulados
             </p>
           </div>
           <button
+            type="button"
+            aria-busy={refreshing}
             onClick={handleRefresh}
             style={{
               display: "flex",
@@ -205,7 +208,7 @@ export default function Dashboard() {
             }}
           >
             <span className={refreshing ? "spin-anim" : ""}>↻</span>
-            Atualizar dados
+            Simular atualização
           </button>
         </div>
 
@@ -219,22 +222,27 @@ export default function Dashboard() {
           }}
         >
           {[
-            { label: "Monitoradas", value: "12", color: "var(--cyan)", filterVal: "TODOS" as const },
+            { label: "Monitoradas", value: "8", color: "var(--cyan)", filterVal: "TODOS" as const },
             { label: "Críticas",    value: "2",  color: "var(--red)",  filterVal: "CRÍTICO" as const },
             { label: "Atenção",     value: "3",  color: "var(--amber)",filterVal: "ATENÇÃO" as const },
-            { label: "Normais",     value: "7",  color: "var(--green)",filterVal: "NORMAL" as const },
+            { label: "Normais",     value: "3",  color: "var(--green)",filterVal: "NORMAL" as const },
           ].map((card) => (
-            <div
+            <button
+              type="button"
+              aria-pressed={filter === card.filterVal}
               key={card.label}
               onClick={() => setFilter(card.filterVal)}
               style={{
                 background: filter === card.filterVal ? "var(--surf2)" : "var(--surf)",
-                border: `1px solid ${filter === card.filterVal ? card.color : "var(--border)"}`,
+                borderTop: `1px solid ${filter === card.filterVal ? card.color : "var(--border)"}`,
+                borderRight: `1px solid ${filter === card.filterVal ? card.color : "var(--border)"}`,
+                borderBottom: `1px solid ${filter === card.filterVal ? card.color : "var(--border)"}`,
                 borderLeft: `4px solid ${card.color}`,
                 borderRadius: 12,
                 padding: "20px 22px",
                 cursor: "pointer",
                 transition: "all 150ms",
+                textAlign: "left",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = card.color;
@@ -261,7 +269,7 @@ export default function Dashboard() {
               <div style={{ fontSize: 13, color: "var(--muted)" }}>
                 {card.label}
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -290,10 +298,12 @@ export default function Dashboard() {
             <h2 style={{ fontSize: 16, fontWeight: 600, color: "var(--text)" }}>
               Regiões monitoradas
             </h2>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div className="filter-row" style={{ display: "flex", gap: 8 }}>
               {chips.map((chip) => (
                 <button
                   key={chip.value}
+                  type="button"
+                  aria-pressed={filter === chip.value}
                   onClick={() => setFilter(chip.value)}
                   style={{
                     padding: "5px 14px",
@@ -351,7 +361,16 @@ export default function Dashboard() {
                 {filtered.map((r) => (
                   <tr
                     key={r.id}
+                    role="link"
+                    tabIndex={0}
+                    aria-label={`Abrir detalhes de ${r.nome}`}
                     onClick={() => router.push(`/dashboard/regiao/${r.id}`)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        router.push(`/dashboard/regiao/${r.id}`);
+                      }
+                    }}
                     onMouseEnter={() => setHoveredRow(r.id)}
                     onMouseLeave={() => setHoveredRow(null)}
                     style={{
@@ -545,3 +564,4 @@ export default function Dashboard() {
     </div>
   );
 }
+

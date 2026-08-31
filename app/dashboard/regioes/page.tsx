@@ -29,7 +29,7 @@ export default function Regioes() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -56,7 +56,7 @@ export default function Regioes() {
               fontFamily: "DM Mono, monospace",
             }}
           >
-            Fonte: Copernicus Sentinel-2 · 8 regiões ativas · Atualizado hoje 08:42
+            8 regiões demonstrativas · dados simulados para o protótipo
           </p>
         </div>
 
@@ -202,3 +202,4 @@ export default function Regioes() {
     </div>
   );
 }
+

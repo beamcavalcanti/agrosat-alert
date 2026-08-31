@@ -39,7 +39,7 @@ export default function Mapa() {
       <Sidebar />
 
       <main
-        className="fade-in"
+        className="fade-in dashboard-main"
         style={{
           marginLeft: 220,
           marginTop: 56,
@@ -66,11 +66,12 @@ export default function Mapa() {
               fontFamily: "DM Mono, monospace",
             }}
           >
-            Índice NDWI · Sentinel-2 · Atualizado hoje 08:42
+            Simulação visual de NDMI · cenários demonstrativos
           </p>
         </div>
 
         <div
+          className="responsive-two-column"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 340px",
@@ -312,3 +313,4 @@ export default function Mapa() {
     </div>
   );
 }
+
